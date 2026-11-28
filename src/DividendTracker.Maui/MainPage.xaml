@@ -4,11 +4,7 @@
              xmlns:shared="clr-namespace:DividendTracker.Shared.UI;assembly=DividendTracker.Shared.UI"
              x:Class="DividendTracker.Maui.MainPage">
 
-    <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
-        <BlazorWebView.RootComponents>
-            <RootComponent Selector="#app" ComponentType="{x:Type shared:Routes}" />
-        </BlazorWebView.RootComponents>
-    </BlazorWebView>
+    <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html" />
 
 </ContentPage>
 

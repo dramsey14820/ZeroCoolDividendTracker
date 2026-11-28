@@ -1,0 +1,12 @@
+<Project Sdk="WixToolset.Sdk/7.0.1">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <OutputName>ZeroCoolDividendTracker</OutputName>
+    <PackageVersion Condition="'$(PackageVersion)' == ''">1.0.0</PackageVersion>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\publish\win-x64</PublishDir>
+    <DefineConstants>PublishDir=$(PublishDir);PackageVersion=$(PackageVersion)</DefineConstants>
+    <!-- Windows App SDK & MAUI native/MUI binaries embed multi-LCID version resources that exceed legacy MSI File.Language ICE03/ICE60 checks -->
+    <SuppressIces>ICE03;ICE60</SuppressIces>
+  </PropertyGroup>
+</Project>

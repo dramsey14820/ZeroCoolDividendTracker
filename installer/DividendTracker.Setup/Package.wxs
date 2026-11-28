@@ -1,0 +1,48 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="ZeroCool Dividend Tracker"
+           Manufacturer="ZeroCool"
+           Version="$(var.PackageVersion)"
+           UpgradeCode="E4C7A9B2-6F18-4D3A-9C2E-8B51A4D70F63"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="ZeroCool Dividend Tracker" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="ZeroCool Dividend Tracker" />
+    </StandardDirectory>
+
+    <Feature Id="MainApplication" Title="ZeroCool Dividend Tracker" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcutComponent" />
+    </Feature>
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**">
+        <Exclude Files="$(var.PublishDir)\**\*.pdb" />
+      </Files>
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcutComponent"
+               Directory="ApplicationProgramsFolder"
+               Guid="9A3D5E14-2B7F-4A86-B1C0-5D4E8F92A617">
+      <Shortcut Id="ApplicationStartMenuShortcut"
+                Name="ZeroCool Dividend Tracker"
+                Description="Track dividend portfolios, payouts, DRIP, and yield analytics"
+                Target="[INSTALLFOLDER]DividendTracker.Maui.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU"
+                     Key="Software\ZeroCool\ZeroCoolDividendTracker"
+                     Name="installed"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>

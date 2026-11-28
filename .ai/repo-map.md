@@ -73,6 +73,7 @@
 - `tests/DividendTracker.Tests/Features/Shell/WebAppInfoServiceTests.cs`: public sealed class WebAppInfoServiceTests
 - `tests/DividendTracker.Tests/Infrastructure/Persistence/SqliteConnectionFactoryTests.cs`: public sealed class SqliteConnectionFactoryTests : IDisposable
 - `tests/DividendTracker.Tests/Infrastructure/Persistence/SqliteDatabaseInitializerTests.cs`: public sealed class SqliteDatabaseInitializerTests : IDisposable
+- `tests/DividendTracker.Tests/Packaging/WindowsPackagingTests.cs`: public sealed class WindowsPackagingTests
 
 ## Razor Components
 - `src/DividendTracker.Shared.UI/_Imports.razor`
