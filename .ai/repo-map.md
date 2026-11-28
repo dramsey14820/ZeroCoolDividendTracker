@@ -9,6 +9,10 @@
 - `src/DividendTracker.Core/Features/Analytics/AnalyticsService.cs`: public sealed class AnalyticsService : IAnalyticsService
 - `src/DividendTracker.Core/Features/Analytics/AnalyticsServiceCollectionExtensions.cs`: public static class AnalyticsServiceCollectionExtensions
 - `src/DividendTracker.Core/Features/Analytics/IAnalyticsService.cs`: public interface IAnalyticsService
+- `src/DividendTracker.Core/Features/Backup/BackupDtos.cs`: public enum BackupImportMode; public sealed record BackupLookupItemDto(long Id, string Name);; public sealed record BackupPortfolioDto(; public sealed record BackupAccountDto(; public sealed record BackupSecurityDto(; public sealed record BackupHoldingDto(; public sealed record BackupDividendPaymentDto(; public sealed record BackupMarketBuyDto(; public sealed record BackupAppSettingDto(; public sealed record BackupDocumentDto(; public sealed record BackupImportResultDto(
+- `src/DividendTracker.Core/Features/Backup/BackupService.cs`: public sealed class BackupService : IBackupService
+- `src/DividendTracker.Core/Features/Backup/BackupServiceCollectionExtensions.cs`: public static class BackupServiceCollectionExtensions
+- `src/DividendTracker.Core/Features/Backup/IBackupService.cs`: public interface IBackupService
 - `src/DividendTracker.Core/Features/Dividends/DividendDtos.cs`: public sealed record DividendPaymentDto(; public sealed record RecordDividendRequest(; public sealed record UpdateDividendRequest(
 - `src/DividendTracker.Core/Features/Dividends/DividendService.cs`: public sealed class DividendService : IDividendService
 - `src/DividendTracker.Core/Features/Dividends/DividendServiceCollectionExtensions.cs`: public static class DividendServiceCollectionExtensions
@@ -51,6 +55,8 @@
 - `src/DividendTracker.Web/Services/WebAppInfoService.cs`: public sealed class WebAppInfoService : IAppInfoService
 - `tests/DividendTracker.Tests/Features/Analytics/AnalyticsServiceTests.cs`: public sealed class AnalyticsServiceTests : IDisposable
 - `tests/DividendTracker.Tests/Features/Analytics/DashboardPageTests.cs`: public sealed class DashboardPageTests : BunitContext
+- `tests/DividendTracker.Tests/Features/Backup/BackupServiceTests.cs`: public sealed class BackupServiceTests : IDisposable
+- `tests/DividendTracker.Tests/Features/Backup/BackupSettingsPageTests.cs`: public sealed class BackupSettingsPageTests : BunitContext
 - `tests/DividendTracker.Tests/Features/Dividends/DividendServiceTests.cs`: public sealed class DividendServiceTests : IDisposable
 - `tests/DividendTracker.Tests/Features/Dividends/DividendsPageTests.cs`: public sealed class DividendsPageTests : BunitContext
 - `tests/DividendTracker.Tests/Features/Holdings/HoldingServiceTests.cs`: public sealed class HoldingServiceTests : IDisposable
@@ -77,7 +83,7 @@
 - `src/DividendTracker.Shared.UI/Pages/Home.razor`: @page "/" | @inject IAppInfoService AppInfoService | @inject IAnalyticsService AnalyticsService | @inject IPortfolioService PortfolioService
 - `src/DividendTracker.Shared.UI/Pages/Portfolios.razor`: @page "/portfolios" | @inject IPortfolioService PortfolioService
 - `src/DividendTracker.Shared.UI/Pages/Securities.razor`: @page "/securities" | @inject ISecurityService SecurityService
-- `src/DividendTracker.Shared.UI/Pages/Settings.razor`: @page "/settings" | @inject IMarketDataService MarketDataService
+- `src/DividendTracker.Shared.UI/Pages/Settings.razor`: @page "/settings" | @inject IMarketDataService MarketDataService | @inject IBackupService BackupService
 - `src/DividendTracker.Shared.UI/Routes.razor`
 - `src/DividendTracker.Web/Components/App.razor`
 
