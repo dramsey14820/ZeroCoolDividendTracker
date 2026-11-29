@@ -58,6 +58,7 @@ public sealed class WindowsPackagingTests
 
         var mauiProgramContent = File.ReadAllText(Path.Combine(mauiDir, "MauiProgram.cs"));
         var appXamlCsContent = File.ReadAllText(Path.Combine(mauiDir, "App.xaml.cs"));
+        var winAppXamlCsContent = File.ReadAllText(Path.Combine(mauiDir, "Platforms", "Windows", "App.xaml.cs"));
         var mainPageXamlCsContent = File.ReadAllText(Path.Combine(mauiDir, "MainPage.xaml.cs"));
         var mainPageXamlContent = File.ReadAllText(Path.Combine(mauiDir, "MainPage.xaml"));
 
@@ -72,6 +73,8 @@ public sealed class WindowsPackagingTests
         // Assert — Both SQLite DB and WebView2 UserDataFolder resolve under LocalApplicationData
         mauiProgramContent.Should().Contain("Environment.SpecialFolder.LocalApplicationData");
         mauiProgramContent.Should().Contain("dividend-tracker.db");
+        winAppXamlCsContent.Should().Contain("Environment.SpecialFolder.LocalApplicationData");
+        winAppXamlCsContent.Should().Contain("WEBVIEW2_USER_DATA_FOLDER");
         mainPageXamlCsContent.Should().Contain("Environment.SpecialFolder.LocalApplicationData");
         mainPageXamlCsContent.Should().Contain("UserDataFolder");
 

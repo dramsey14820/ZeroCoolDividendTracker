@@ -59,9 +59,10 @@ Reusable pipeline guide for packaging an unpackaged `.NET 10+` MAUI Blazor Hybri
 
 Because `Scope="perMachine"` installs into **read-only** `C:\Program Files\<App Display Name>\`, the application MUST never write runtime state next to the `.exe`:
 
-1. **Writable WebView2 User Data Folder (`MainPage.xaml.cs`)**:
-   - Handle `BlazorWebViewInitializing` and redirect `e.UserDataFolder` to `%LOCALAPPDATA%\<AppId>\WebView2` (using `Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)`).
-   - Without this, WebView2 attempts to create `<App>.Maui.exe.WebView2` inside `Program Files`, failing with a blank window.
+1. **Writable WebView2 User Data Folder (`Platforms/Windows/App.xaml.cs` + `MainPage.xaml.cs`)**:
+   - In `Platforms/Windows/App.xaml.cs` (before `InitializeComponent()`), create `%LOCALAPPDATA%\<AppId>\WebView2` and set `Environment.SetEnvironmentVariable("WEBVIEW2_USER_DATA_FOLDER", userDataFolder)`.
+   - Also handle `BlazorWebViewInitializing` in `MainPage.xaml.cs` and set `e.UserDataFolder = userDataFolder`.
+   - Without `WEBVIEW2_USER_DATA_FOLDER` set before WebView2 initializes, unpackaged WinUI 3 `WebView2` can ignore `e.UserDataFolder` and attempt to create `<App>.Maui.exe.WebView2` inside read-only `Program Files`, failing silently with a blank window.
 2. **Writable App Data / SQLite / Seeded Files (`MauiProgram.cs`)**:
    - Store all writable data (SQLite database, user settings, imported/exported state) under `FileSystem.AppDataDirectory` or `%LOCALAPPDATA%\<AppId>\`.
    - If the installer ships read-only seed files under `Path.Combine(AppContext.BaseDirectory, "Data")`, copy them on first startup into the writable app data directory rather than opening them for write in place.
